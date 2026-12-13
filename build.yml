@@ -1,0 +1,29 @@
+name: Build mod
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download Flashback (compile only)
+        run: python3 tools/fetch-flashback.py
+      - name: Build and test
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace 2>&1 | tee build-log.txt
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flashback-animator-jar
+          path: build/libs/*.jar
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-log
+          path: build-log.txt
