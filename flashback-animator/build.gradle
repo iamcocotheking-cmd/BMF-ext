@@ -1,0 +1,50 @@
+plugins {
+    id 'fabric-loom' version '1.17-SNAPSHOT'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+def flashbackJar = file("libs/flashback-${project.flashback_version}.jar")
+if (!flashbackJar.exists()) {
+    throw new GradleException("Missing ${flashbackJar}. Run python3 tools/fetch-flashback.py, " +
+            "or download Flashback ${project.flashback_version} for Minecraft 1.21.11 from Modrinth and save it under that name.")
+}
+
+repositories {
+    // Compile-only: Flashback is never bundled into this mod.
+    flatDir { dirs 'libs' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Includes the ImGui binding that Flashback ships.
+    modCompileOnly "local:flashback:${project.flashback_version}"
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

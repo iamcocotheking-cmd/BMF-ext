@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "flashback_animator",
+  "version": "${version}",
+  "name": "Flashback Animator",
+  "description": "Keyframe individual player body parts inside Flashback replays.",
+  "environment": "client",
+  "license": "All-Rights-Reserved",
+  "entrypoints": {
+    "client": ["com.flashbackanimator.client.FlashbackAnimatorClient"]
+  },
+  "mixins": ["flashback_animator.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.2",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*",
+    "flashback": "0.39.10"
+  }
+}

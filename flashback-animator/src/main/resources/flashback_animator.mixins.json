@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.flashbackanimator.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AvatarRenderStateMixin",
+    "AvatarRendererMixin",
+    "HumanoidModelMixin",
+    "PlayerModelMixin",
+    "ReplayUIMixin",
+    "MainMenuBarMixin",
+    "TimelineWindowMixin",
+    "SelectedEntityPopupMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
